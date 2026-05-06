@@ -1,0 +1,172 @@
+
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GROW - 친구 추천하기</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f9fbfd;
+        }
+        .gradient-border {
+            border-top: 5px solid;
+            border-image: linear-gradient(to right, #ff8a65, #ffd54f, #4fc3f7, #81c784) 1;
+        }
+        .card {
+            transition: transform 0.2s;
+        }
+        .card:focus-within {
+            transform: translateY(-5px);
+            border-color: #4fc3f7;
+        }
+        .input-underline {
+            border-bottom: 2px solid #e2e8f0;
+            transition: border-color 0.3s;
+        }
+        .input-underline:focus {
+            border-color: #4fc3f7;
+            outline: none;
+        }
+    </style>
+</head>
+<body class="py-10 px-4">
+
+    <div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100">
+        <!-- 로고 섹션 -->
+        <div class="bg-white p-8 text-center">
+            <!-- 요청하신 새로운 로고 파일 적용 -->
+            <img src="image_29d817.png" alt="GROW Logo" class="mx-auto w-64 h-auto mb-2" onerror="this.src='https://via.placeholder.com/300x150?text=GROW+LOGO'">
+            <p class="text-gray-400 text-xs font-light">나를 성장시키고 세상을 밝히는 별 찾기</p>
+        </div>
+
+        <!-- 도입 문구 -->
+        <div class="px-8 pb-6 text-center">
+            <h1 class="text-2xl font-bold text-gray-800 mb-2">칭찬하고 싶은 친구를 추천해 주세요!</h1>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                우리 주변에는 보이지 않는 곳에서 빛나는 친구들이 있습니다.<br>
+                진지하고 솔직한 마음으로 그 친구의 이름을 적어주세요.
+            </p>
+        </div>
+
+        <div class="gradient-border"></div>
+
+        <form id="recommendForm" class="p-8 space-y-8">
+            <!-- 작성자 정보 -->
+            <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100 flex flex-wrap gap-4 items-center justify-center">
+                <span class="font-bold text-blue-700">작성자:</span>
+                <div class="flex items-center gap-2">
+                    <span class="text-gray-700">2학년 1반</span>
+                    <input type="number" placeholder="번" class="w-12 p-1 text-center rounded-lg border-gray-300 border focus:ring-2 focus:ring-blue-400 outline-none" required>
+                    <span>번</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span>이름:</span>
+                    <input type="text" placeholder="(성함)" class="w-24 p-1 text-center rounded-lg border-gray-300 border focus:ring-2 focus:ring-blue-400 outline-none" required>
+                </div>
+            </div>
+
+            <!-- 부문별 추천 리스트 -->
+            <div class="space-y-6">
+                <!-- 1. 모범부문 -->
+                <div class="card p-6 rounded-2xl bg-gray-50 border border-transparent hover:border-orange-200 transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-2xl">🌟</span>
+                        <h3 class="text-lg font-bold text-orange-600">1. 모범부문</h3>
+                    </div>
+                    <ul class="text-sm text-gray-600 list-disc ml-5 space-y-1 mb-4">
+                        <li>전 활동영역에서 가장 모범을 보인 학생</li>
+                        <li>무단 결석이 없고 학교생활에 적극적인 학생</li>
+                    </ul>
+                    <input type="text" placeholder="추천하는 친구의 이름을 적어주세요" class="w-full bg-transparent input-underline py-2 px-1 text-gray-800 font-medium">
+                </div>
+
+                <!-- 2. 효행부문 -->
+                <div class="card p-6 rounded-2xl bg-gray-50 border border-transparent hover:border-red-200 transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-2xl">❤️</span>
+                        <h3 class="text-lg font-bold text-red-600">2. 효행부문</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">어르신과 부모님께 공경을 다하고 효를 몸소 실천한 학생</p>
+                    <input type="text" placeholder="추천하는 친구의 이름을 적어주세요" class="w-full bg-transparent input-underline py-2 px-1 text-gray-800 font-medium">
+                </div>
+
+                <!-- 3. 선행부문 -->
+                <div class="card p-6 rounded-2xl bg-gray-50 border border-transparent hover:border-yellow-200 transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-2xl">🤝</span>
+                        <h3 class="text-lg font-bold text-yellow-600">3. 선행부문</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">남을 위해 선한 일을 남다르게 실천한 따뜻한 마음의 학생</p>
+                    <input type="text" placeholder="추천하는 친구의 이름을 적어주세요" class="w-full bg-transparent input-underline py-2 px-1 text-gray-800 font-medium">
+                </div>
+
+                <!-- 4. 자립부문 -->
+                <div class="card p-6 rounded-2xl bg-gray-50 border border-transparent hover:border-purple-200 transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-2xl">🌱</span>
+                        <h3 class="text-lg font-bold text-purple-600">4. 자립부문</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">어려운 환경 속에서도 독립심을 가지고 성실하게 생활하는 학생</p>
+                    <input type="text" placeholder="추천하는 친구의 이름을 적어주세요" class="w-full bg-transparent input-underline py-2 px-1 text-gray-800 font-medium">
+                </div>
+
+                <!-- 5. 환경부문 -->
+                <div class="card p-6 rounded-2xl bg-gray-50 border border-transparent hover:border-green-200 transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-2xl">🌳</span>
+                        <h3 class="text-lg font-bold text-green-600">5. 환경부문</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">환경보존에 깊은 관심을 갖고 실천(재활용, 에너지 절약 등)하는 학생</p>
+                    <input type="text" placeholder="추천하는 친구의 이름을 적어주세요" class="w-full bg-transparent input-underline py-2 px-1 text-gray-800 font-medium">
+                </div>
+
+                <!-- 6. 예절부문 -->
+                <div class="card p-6 rounded-2xl bg-gray-50 border border-transparent hover:border-blue-200 transition-all">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-2xl">✨</span>
+                        <h3 class="text-lg font-bold text-blue-600">6. 예절부문</h3>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">인사를 잘하고 언행이 바르며 타인을 존중하는 예의 바른 학생</p>
+                    <input type="text" placeholder="추천하는 친구의 이름을 적어주세요" class="w-full bg-transparent input-underline py-2 px-1 text-gray-800 font-medium">
+                </div>
+            </div>
+
+            <!-- 제출 버튼 -->
+            <button type="submit" class="w-full bg-gray-800 hover:bg-black text-white font-bold py-4 rounded-2xl shadow-lg transition-all transform hover:scale-[1.02] active:scale-[0.98]">
+                제출하기
+            </button>
+        </form>
+    </div>
+
+    <!-- 제출 완료 모달 -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-8 max-w-sm w-full text-center shadow-2xl">
+            <div class="text-5xl mb-4">🎉</div>
+            <h2 class="text-xl font-bold mb-2 text-gray-800">제출 완료!</h2>
+            <p class="text-gray-600 mb-6 text-sm">친구를 향한 따뜻한 추천을<br>소중히 보관하겠습니다.</p>
+            <button onclick="closeModal()" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 rounded-xl transition-colors">
+                확인
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('recommendForm');
+        const modal = document.getElementById('modal');
+
+        form.onsubmit = (e) => {
+            e.preventDefault();
+            modal.style.display = 'flex';
+        };
+
+        function closeModal() {
+            modal.style.display = 'none';
+            form.reset();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
